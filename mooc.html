@@ -1,0 +1,444 @@
+<!-- REEMPLAZA TODO EL HTML POR ESTE -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Training Activity - MOOC</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+      color:#222;
+      line-height:1.6;
+    }
+
+    header{
+      background:linear-gradient(135deg,#0f172a,#1e3a8a);
+      color:white;
+      padding:70px 20px;
+      text-align:center;
+    }
+
+    header h1{
+      font-size:45px;
+      margin-bottom:20px;
+    }
+
+    header p{
+      max-width:900px;
+      margin:auto;
+      font-size:18px;
+      opacity:0.95;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+      padding:50px 0;
+    }
+
+    .info{
+      background:white;
+      padding:35px;
+      border-radius:20px;
+      margin-bottom:40px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .info h2{
+      color:#1e3a8a;
+      margin-bottom:20px;
+      font-size:30px;
+    }
+
+    .info p{
+      margin-bottom:10px;
+      font-size:17px;
+    }
+
+    .modulos{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+      margin-top:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 20px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .card img:hover{
+      opacity:0.9;
+      transform:scale(1.02);
+    }
+
+    .contenido{
+      padding:25px;
+    }
+
+    .contenido h3{
+      margin-bottom:15px;
+      color:#0f172a;
+      font-size:24px;
+    }
+
+    .contenido ul{
+      padding-left:20px;
+    }
+
+    .contenido li{
+      margin-bottom:10px;
+    }
+
+    .aprendizaje{
+      margin-top:60px;
+      background:white;
+      padding:35px;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .aprendizaje h2{
+      color:#1e3a8a;
+      margin-bottom:20px;
+      font-size:30px;
+    }
+
+    .aprendizaje p{
+      margin-bottom:15px;
+      font-size:17px;
+      text-align:justify;
+    }
+
+    .final{
+      margin-top:60px;
+      text-align:center;
+    }
+
+    .final h2{
+      color:#1e3a8a;
+      margin-bottom:25px;
+      font-size:30px;
+    }
+
+    .final img{
+      width:100%;
+      max-width:750px;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.15);
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .final img:hover{
+      transform:scale(1.02);
+    }
+
+    footer{
+      margin-top:70px;
+      background:#0f172a;
+      color:white;
+      text-align:center;
+      padding:30px;
+    }
+
+    footer p{
+      margin-bottom:8px;
+    }
+
+    /* MODAL DE IMAGEN */
+
+    .modal{
+      display:none;
+      position:fixed;
+      z-index:9999;
+      left:0;
+      top:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.9);
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .modal img{
+      max-width:95%;
+      max-height:95%;
+      border-radius:15px;
+      box-shadow:0 0 30px rgba(255,255,255,0.2);
+      animation:zoom 0.3s ease;
+    }
+
+    @keyframes zoom{
+      from{
+        transform:scale(0.8);
+        opacity:0;
+      }
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    .cerrar{
+      position:absolute;
+      top:20px;
+      right:35px;
+      color:white;
+      font-size:45px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .cerrar:hover{
+      opacity:0.7;
+    }
+
+    @media(max-width:768px){
+
+      header h1{
+        font-size:32px;
+      }
+
+      header p{
+        font-size:16px;
+      }
+
+      .card img{
+        height:200px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Training Activity - MOOC</h1>
+
+    <p>
+      Evidencia del curso “Finanzas para profesionales no financieros”
+      realizado en la plataforma Coursera.
+    </p>
+
+  </header>
+
+  <div class="container">
+
+    <!-- INFORMACION -->
+    <section class="info">
+
+      <h2>Información General</h2>
+
+      <p><strong>Nombre:</strong> Ronal Andres Bello Ruiz</p>
+
+      <p><strong>Institución:</strong> CECAR</p>
+
+      <p><strong>Programa:</strong> Ingeniería de Sistemas</p>
+
+      <br>
+
+      <p><strong>Plataforma:</strong> Coursera</p>
+
+      <p><strong>Curso:</strong> Finanzas para profesionales no financieros</p>
+
+      <p><strong>Actividad:</strong> Training Activity</p>
+
+    </section>
+
+    <!-- MODULOS -->
+    <section>
+
+      <div class="modulos">
+
+        <!-- MODULO 1 -->
+        <div class="card">
+
+          <img src="modulo1.jpg" alt="Módulo 1" onclick="abrirImagen(this.src)">
+
+          <div class="contenido">
+
+            <h3>Módulo 1</h3>
+
+            <ul>
+              <li>Introducción a las finanzas</li>
+              <li>Pilares básicos de la contabilidad</li>
+              <li>Estados financieros</li>
+              <li>Guía de referencia rápida</li>
+              <li>Cuestionario del módulo</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+        <!-- MODULO 2 -->
+        <div class="card">
+
+          <img src="modulo2.jpg" alt="Módulo 2" onclick="abrirImagen(this.src)">
+
+          <div class="contenido">
+
+            <h3>Módulo 2</h3>
+
+            <ul>
+              <li>Métodos de determinación de costos</li>
+              <li>Asignación de costos</li>
+              <li>Diapositivas de apoyo</li>
+              <li>Evaluación del módulo</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+        <!-- MODULO 3 -->
+        <div class="card">
+
+          <img src="modulo3.jpg" alt="Módulo 3" onclick="abrirImagen(this.src)">
+
+          <div class="contenido">
+
+            <h3>Módulo 3</h3>
+
+            <ul>
+              <li>Contenidos financieros intermedios</li>
+              <li>Análisis financiero</li>
+              <li>Material de apoyo</li>
+              <li>Cuestionario del módulo</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+        <!-- MODULO 4 -->
+        <div class="card">
+
+          <img src="modulo4.jpg" alt="Módulo 4" onclick="abrirImagen(this.src)">
+
+          <div class="contenido">
+
+            <h3>Módulo 4</h3>
+
+            <ul>
+              <li>Contenidos financieros avanzados</li>
+              <li>Aplicaciones financieras</li>
+              <li>Material complementario</li>
+              <li>Evaluación final</li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- APRENDIZAJE -->
+    <section class="aprendizaje">
+
+      <h2>¿Qué aprendí?</h2>
+
+      <p>
+        Durante el desarrollo del curso aprendí conceptos fundamentales
+        relacionados con las finanzas y la contabilidad, interpretación de
+        estados financieros, análisis de costos y herramientas financieras.
+      </p>
+
+      <p>
+        También fortalecí habilidades relacionadas con el análisis financiero
+        y la toma de decisiones basadas en información económica.
+      </p>
+
+    </section>
+
+    <!-- EVIDENCIA FINAL -->
+    <section class="final">
+
+      <h2>Evidencia Final del Curso</h2>
+
+      <img src="final.jpg" alt="Evidencia Final" onclick="abrirImagen(this.src)">
+
+    </section>
+
+  </div>
+
+  <footer>
+
+    <p>
+      Página desarrollada como evidencia de la Training Activity - MOOC
+    </p>
+
+    <p>
+      Ronal Andres Bello Ruiz - Ingeniería de Sistemas - CECAR
+    </p>
+
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+
+    <span class="cerrar" onclick="cerrarImagen()">&times;</span>
+
+    <img id="imagenGrande">
+
+  </div>
+
+  <script>
+
+    function abrirImagen(src){
+      document.getElementById("modal").style.display = "flex";
+      document.getElementById("imagenGrande").src = src;
+    }
+
+    function cerrarImagen(){
+      document.getElementById("modal").style.display = "none";
+    }
+
+    document.getElementById("modal").addEventListener("click", function(e){
+
+      if(e.target.id === "modal"){
+        cerrarImagen();
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
